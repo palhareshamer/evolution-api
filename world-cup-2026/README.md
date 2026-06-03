@@ -8,14 +8,16 @@ Basta abrir o arquivo `index.html` em qualquer navegador (duplo clique). Não pr
 ## O que tem
 - **Grupos & Classificação** — os 12 grupos (A–L) com tabela de classificação que **se atualiza sozinha** conforme você digita os placares (simulador). Os dados ficam salvos no seu navegador (`localStorage`).
 - **Todos os Jogos** — os 104 jogos em ordem cronológica, com **horário de Brasília**, sede, grupo/fase, busca por seleção e filtros por grupo e por fase.
-- **Chaveamento (Mata-mata)** — bracket visual: 32 avos → oitavas → quartas → semifinais → final (+ disputa de 3º lugar).
+- **Próximos Jogos** — aba que abre direto no próximo jogo a acontecer, em ordem cronológica.
+- **Todos os Jogos** — passados (com placar e botão de **replay**/melhores momentos) e futuros, ordenados por horário e grupo.
+- **Chaveamento (Mata-mata)** — bracket visual: 16 avos de final → oitavas → quartas → semifinais → final (+ disputa de 3º lugar).
 - **Caminho do Brasil** — Grupo C (Brasil, Marrocos, Haiti, Escócia) e o trajeto até a final.
 - **Melhores momentos** — botão ▶ em cada jogo abrindo uma busca no YouTube.
 
 ## Precisão dos dados
 - ✅ **Confirmados:** composição dos 12 grupos (sorteio FIFA de 05/12/2025), jogos do Brasil, jogo de abertura, datas das fases do mata-mata e local da final (MetLife Stadium).
-- ⚠️ **Indicativos (marcados com `＊`):** horários e sedes das demais partidas da fase de grupos seguem os slots oficiais (13h/16h/19h/22h de Brasília) — confirme o detalhe final na FIFA.
-- ⚠️ Os **confrontos exatos das 32 avos** dependem da classificação e dos 8 melhores terceiros, definidos pela FIFA após a fase de grupos.
+- ⚠️ **Indicativos:** horários e sedes das demais partidas da fase de grupos seguem os slots oficiais (13h/16h/19h/22h de Brasília) — confirme o detalhe final na FIFA.
+- ⚠️ Os **confrontos exatos dos 16 avos de final** dependem da classificação e dos 8 melhores terceiros, definidos pela FIFA após a fase de grupos.
 
 ## Como atualizar
 Toda a informação está em estruturas JavaScript no topo do `<script>` em `index.html`:
