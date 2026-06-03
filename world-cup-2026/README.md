@@ -1,26 +1,39 @@
 # 🏆 Copa do Mundo FIFA 2026 — Tabela Interativa
 
-Página **única e autocontida** (`index.html`, sem dependências externas) com tudo sobre a Copa do Mundo de 2026 (EUA 🇺🇸 · Canadá 🇨🇦 · México 🇲🇽 · 11 jun – 19 jul · 48 seleções · 104 jogos).
+Página da Copa do Mundo 2026 (EUA 🇺🇸 · Canadá 🇨🇦 · México 🇲🇽 · 11 jun – 19 jul · 48 seleções · 104 jogos) com **horários de Brasília**, classificação, chaveamento e atualização automática de resultados.
 
-## Como abrir
-Basta abrir o arquivo `index.html` em qualquer navegador (duplo clique). Não precisa de servidor nem internet — exceto para os links de "melhores momentos", que abrem uma busca no YouTube.
+## Conteúdo da pasta
+- `index.html` — a página (autocontida: HTML + CSS + JS).
+- `resultados.json` — placares lidos pela página (atualizado pelo robô).
+- `scripts/fetch-resultados.mjs` — robô que busca os placares numa API e gera o `resultados.json`.
+- `.github/workflows/atualizar-resultados.yml` — agenda o robô (a cada ~20 min) no GitHub Actions.
 
-## O que tem
-- **Grupos & Classificação** — os 12 grupos (A–L) com tabela de classificação que **se atualiza sozinha** conforme você digita os placares (simulador). Os dados ficam salvos no seu navegador (`localStorage`).
-- **Todos os Jogos** — os 104 jogos em ordem cronológica, com **horário de Brasília**, sede, grupo/fase, busca por seleção e filtros por grupo e por fase.
-- **Próximos Jogos** — aba que abre direto no próximo jogo a acontecer, em ordem cronológica.
-- **Todos os Jogos** — passados (com placar e botão de **replay**/melhores momentos) e futuros, ordenados por horário e grupo.
-- **Chaveamento (Mata-mata)** — bracket visual: 16 avos de final → oitavas → quartas → semifinais → final (+ disputa de 3º lugar).
-- **Caminho do Brasil** — Grupo C (Brasil, Marrocos, Haiti, Escócia) e o trajeto até a final.
-- **Melhores momentos** — botão ▶ em cada jogo abrindo uma busca no YouTube.
+> ⚠️ No repositório publicado (ex.: `copadomundo2026`), estes arquivos ficam **na raiz**: `index.html`, `resultados.json`, a pasta `scripts/` e a pasta `.github/`.
+
+## Funcionalidades
+- **Idioma 🇧🇷/🇪🇸** — botão no topo alterna entre **português e espanhol** (fica salvo no navegador).
+- **Próximos Jogos** — abre direto no próximo jogo a acontecer.
+- **Grupos & Classificação** — 12 grupos com tabela que se atualiza (automática via robô, ou manual digitando placares).
+- **Todos os Jogos** — passados (placar + **Replay**), ao vivo (🔴) e futuros, ordenados por horário e grupo.
+- **Chaveamento** — 16 avos de final → oitavas → quartas → semifinais → final (+ 3º lugar).
+- **Caminho do Brasil** (Grupo C) e **Caminho do Uruguai** (Grupo H).
+
+## ⚙️ Ativar a atualização automática (robô)
+1. **Crie uma conta gratuita** numa API de futebol — recomendada: **API-Football** (https://www.api-football.com). Copie sua **API key**.
+2. No repositório do GitHub: **Settings → Secrets and variables → Actions → New repository secret**
+   - Name: `API_FOOTBALL_KEY`
+   - Secret: *(cole a chave)*
+3. Garanta que o **GitHub Actions** está habilitado (aba **Actions** do repositório). O robô roda sozinho a cada ~20 min e também pode ser disparado na mão em **Actions → “Atualizar resultados da Copa 2026” → Run workflow**.
+4. Pronto: o robô grava o `resultados.json` e a página passa a mostrar 🟢 *“Resultados automáticos”*. Sem chave/robô, ela funciona em 🟡 *modo manual (bolão)*.
+
+### Ajustes finos
+- O id da liga/temporada está no script (`WC_LEAGUE_ID=1`, `WC_SEASON=2026`). Se a API usar outro id para a Copa 2026, ajuste no workflow (variáveis comentadas) ou no `scripts/fetch-resultados.mjs`.
+- Se alguma seleção não for reconhecida, o nome aparece no **log do Actions** (“Seleções não reconhecidas”) — basta adicioná-lo ao mapa `NAMES` no script.
+- Hoje o robô preenche a **fase de grupos** (que alimenta a classificação). O mata-mata depende de quem se classifica e pode ser ligado depois.
 
 ## Precisão dos dados
-- ✅ **Confirmados:** composição dos 12 grupos (sorteio FIFA de 05/12/2025), jogos do Brasil, jogo de abertura, datas das fases do mata-mata e local da final (MetLife Stadium).
-- ⚠️ **Indicativos:** horários e sedes das demais partidas da fase de grupos seguem os slots oficiais (13h/16h/19h/22h de Brasília) — confirme o detalhe final na FIFA.
-- ⚠️ Os **confrontos exatos dos 16 avos de final** dependem da classificação e dos 8 melhores terceiros, definidos pela FIFA após a fase de grupos.
+- ✅ Confirmados: os 12 grupos (sorteio FIFA 05/12/2025), jogos do Brasil, abertura, datas das fases do mata-mata e final no MetLife.
+- ⚠️ Indicativos: horários/sedes das demais partidas de grupo seguem os slots oficiais (13h/16h/19h/22h de Brasília).
+- ⚠️ Os cruzamentos exatos dos 16 avos dependem da classificação e dos 8 melhores terceiros (definidos pela FIFA após a fase de grupos).
 
-## Como atualizar
-Toda a informação está em estruturas JavaScript no topo do `<script>` em `index.html`:
-`T` (seleções), `GROUPS` (grupos), `GDATES` (datas das rodadas), `OVERRIDES` (jogos confirmados) e `R32`/`R16`/`QF`/`SF`/`FINAL` (mata-mata). Edite ali para corrigir horários/sedes.
-
-Fontes: [FIFA.com](https://www.fifa.com/pt/tournaments/mens/worldcup/canadamexicousa2026) · [Wikipedia (2026 FIFA World Cup)](https://en.wikipedia.org/wiki/2026_FIFA_World_Cup) · [Knockout stage](https://en.wikipedia.org/wiki/2026_FIFA_World_Cup_knockout_stage).
+Fontes: [FIFA.com](https://www.fifa.com/pt/tournaments/mens/worldcup/canadamexicousa2026) · [Wikipedia](https://en.wikipedia.org/wiki/2026_FIFA_World_Cup) · [Knockout stage](https://en.wikipedia.org/wiki/2026_FIFA_World_Cup_knockout_stage).

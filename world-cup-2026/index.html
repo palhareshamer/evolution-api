@@ -4,14 +4,14 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Copa do Mundo FIFA 2026 — Tabela, Grupos, Classificação e Chaveamento</title>
-<meta name="description" content="Guia completo da Copa do Mundo 2026 (EUA, Canadá e México): todos os jogos com horário de Brasília, classificação ao vivo (editável), chaveamento do mata-mata (16 avos, oitavas, quartas, semis e final) e links para os melhores momentos." />
+<meta name="description" content="Guia completo da Copa do Mundo 2026 (EUA, Canadá e México): todos os jogos com horário de Brasília, classificação, chaveamento do mata-mata (16 avos, oitavas, quartas, semis e final) e melhores momentos. Versões em português e espanhol." />
 <style>
   :root{
     /* Paleta: fundo grafite #1a1a1a, texto creme #fffceb, destaque azul petróleo */
     --bg:#1a1a1a; --bg2:#141414; --card:#242424; --card2:#1e1e1e;
     --line:#383838; --txt:#fffceb; --muted:#a39f90;
-    --gold:#46aabb; --gold2:#d8a93a;            /* --gold = azul petróleo (acento principal); --gold2 = âmbar (3º/indicativo) */
-    --petrol-d:#15616d;                          /* azul petróleo escuro para preenchimentos */
+    --gold:#46aabb; --gold2:#d8a93a;            /* --gold = azul petróleo (acento principal); --gold2 = âmbar (3º) */
+    --petrol-d:#15616d;
     --green:#2bbd8a; --green-soft:rgba(70,170,187,.16); --yellow-soft:rgba(216,169,58,.15);
     --blue:#46aabb; --radius:14px; --shadow:0 6px 22px rgba(0,0,0,.45);
   }
@@ -29,10 +29,7 @@
   a{color:var(--gold)}
   .wrap{max-width:1180px;margin:0 auto;padding:0 16px}
 
-  header.hero{
-    padding:34px 16px 22px; text-align:center; position:relative; overflow:hidden;
-    border-bottom:1px solid var(--line);
-  }
+  header.hero{padding:34px 16px 22px; text-align:center; position:relative; overflow:hidden; border-bottom:1px solid var(--line)}
   .hero h1{margin:0;font-size:clamp(26px,4.6vw,46px);line-height:1.05;letter-spacing:.5px}
   .hero h1 .b{color:var(--gold)}
   .hero p.sub{margin:10px auto 0;max-width:760px;color:var(--muted);font-size:15px}
@@ -42,6 +39,11 @@
   .cd{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 12px;min-width:64px}
   .cd b{display:block;font-size:24px;color:var(--gold);line-height:1}
   .cd small{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.5px}
+  .livestatus{margin-top:13px;font-size:12px}
+  .livestatus .pill{display:inline-block;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:5px 13px;color:var(--muted)}
+  .lang-btn{position:absolute;top:14px;right:16px;background:var(--card);border:1px solid var(--line);color:var(--txt);
+    border-radius:999px;padding:7px 14px;font-size:13px;font-weight:700;cursor:pointer}
+  .lang-btn:hover{border-color:var(--gold);color:var(--gold)}
 
   .note{max-width:1180px;margin:16px auto 0;background:rgba(70,170,187,.08);border:1px solid #2f5b63;color:#d6ecf0;
     border-radius:12px;padding:10px 14px;font-size:13px;line-height:1.5}
@@ -50,8 +52,7 @@
   nav.tabs{position:sticky;top:0;z-index:30;background:rgba(20,20,20,.92);backdrop-filter:blur(8px);
     border-bottom:1px solid var(--line);margin-top:16px}
   nav.tabs .wrap{display:flex;gap:6px;overflow-x:auto;padding:8px 16px}
-  nav.tabs button{
-    background:transparent;border:1px solid transparent;color:var(--muted);
+  nav.tabs button{background:transparent;border:1px solid transparent;color:var(--muted);
     padding:10px 16px;border-radius:10px;font-size:14px;font-weight:600;cursor:pointer;white-space:nowrap}
   nav.tabs button:hover{color:var(--txt)}
   nav.tabs button.active{background:var(--card);color:var(--gold);border-color:var(--line)}
@@ -60,16 +61,14 @@
   section.view.active{display:block}
 
   .toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:18px}
-  .toolbar input,.toolbar select{
-    background:var(--card);border:1px solid var(--line);color:var(--txt);
+  .toolbar input,.toolbar select{background:var(--card);border:1px solid var(--line);color:var(--txt);
     border-radius:10px;padding:9px 12px;font-size:14px;outline:none}
   .toolbar input{min-width:220px}
   .toolbar .spacer{flex:1}
-  .btn{background:var(--gold);color:#1a1205;border:none;border-radius:10px;padding:9px 14px;font-weight:700;cursor:pointer;font-size:13px}
+  .btn{background:var(--gold);color:#10242a;border:none;border-radius:10px;padding:9px 14px;font-weight:700;cursor:pointer;font-size:13px}
   .btn.ghost{background:transparent;color:var(--muted);border:1px solid var(--line);font-weight:600}
   .btn.ghost:hover{color:var(--txt)}
 
-  /* Groups grid */
   .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:18px}
   .gcard{background:linear-gradient(180deg,var(--card),var(--card2));border:1px solid var(--line);
     border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
@@ -101,33 +100,34 @@
   .match .side .nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .match .score{display:flex;align-items:center;gap:4px}
   .match .score input{width:30px;text-align:center;background:#121212;border:1px solid var(--line);color:var(--txt);border-radius:6px;padding:4px 2px;font-size:13px}
+  .match .score input.locked{background:#10242a;border-color:var(--gold);color:var(--gold);font-weight:800}
   .match .x{color:var(--muted);font-size:11px}
   .match .yt{color:#ff5a5a;text-decoration:none;font-size:15px;flex-shrink:0;opacity:.85}
   .match .yt:hover{opacity:1}
-  .match .ind{color:var(--gold2);cursor:help}
   .venue{display:block;color:var(--muted);font-size:10.5px;margin-top:2px}
 
-  /* All matches list */
   .daygroup{margin-bottom:22px}
   .daygroup .dayhdr{font-size:13px;color:var(--gold);font-weight:700;text-transform:uppercase;letter-spacing:.6px;
     border-left:3px solid var(--gold);padding-left:10px;margin:0 0 10px}
   .row{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);
     border-radius:12px;padding:11px 14px;margin-bottom:8px;font-size:14px}
   .row .time{width:62px;color:var(--gold);font-weight:700;font-size:13px;flex-shrink:0}
-  .row .gp{width:74px;flex-shrink:0;color:var(--muted);font-size:11px}
+  .row .gp{width:78px;flex-shrink:0;color:var(--muted);font-size:11px}
   .row .conf{flex:1;display:flex;align-items:center;gap:8px;justify-content:center;min-width:0}
   .row .conf .t{display:flex;align-items:center;gap:6px;flex:1}
   .row .conf .t.h{justify-content:flex-end;text-align:right}
   .row .conf .vs{color:var(--muted);font-size:12px;font-weight:700}
-  .row .loc{width:170px;flex-shrink:0;color:var(--muted);font-size:11px;text-align:right}
+  .row .loc{width:160px;flex-shrink:0;color:var(--muted);font-size:11px;text-align:right}
   .row .conf .sc{display:flex;align-items:center;gap:8px;font-weight:800;font-size:16px;color:var(--txt);min-width:64px;justify-content:center}
   .row .conf .sc span{color:var(--muted);font-size:11px;font-weight:600}
   .row .replay{display:inline-flex;align-items:center;gap:5px;background:rgba(255,90,90,.12);color:#ff7a7a;
-    border:1px solid rgba(255,90,90,.35);text-decoration:none;font-size:12px;font-weight:700;
-    padding:6px 11px;border-radius:8px;flex-shrink:0;white-space:nowrap}
+    border:1px solid rgba(255,90,90,.35);text-decoration:none;font-size:12px;font-weight:700;padding:6px 11px;border-radius:8px;flex-shrink:0;white-space:nowrap}
   .row .replay:hover{background:rgba(255,90,90,.22)}
-  .row .actpad{width:84px;flex-shrink:0}
+  .row .livepill{display:inline-flex;align-items:center;gap:5px;background:rgba(255,90,90,.18);color:#ff8a8a;
+    border:1px solid rgba(255,90,90,.5);font-size:11px;font-weight:800;padding:6px 10px;border-radius:8px;flex-shrink:0;white-space:nowrap}
+  .row .actpad{width:88px;flex-shrink:0}
   .row.done{opacity:.92}
+  .row.live{border-color:#ff5a5a;box-shadow:0 0 0 1px rgba(255,90,90,.45)}
   .row.next{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold),0 8px 26px rgba(0,0,0,.5);position:relative;
     background:linear-gradient(180deg,rgba(70,170,187,.10),var(--card))}
   .row .nextbadge{position:absolute;top:-9px;left:14px;background:var(--gold);color:#0e2a30;font-size:10px;
@@ -136,10 +136,9 @@
     .row{flex-wrap:wrap}
     .row .loc{width:100%;text-align:left;order:5}
     .row .gp{order:2}.row .time{order:1}.row .conf{order:3;width:100%}
-    .row .replay,.row .actpad{order:4}.row .actpad{width:0}
+    .row .replay,.row .livepill,.row .actpad{order:4}.row .actpad{width:0}
   }
 
-  /* Bracket */
   .bracket-scroll{overflow-x:auto;padding-bottom:16px}
   .bracket{display:flex;gap:26px;min-width:1100px;align-items:stretch}
   .round{display:flex;flex-direction:column;justify-content:space-around;gap:12px;min-width:185px}
@@ -149,7 +148,6 @@
   .tie .gm{color:var(--muted);font-size:10px;margin-bottom:4px;display:flex;justify-content:space-between}
   .tie .sl{display:flex;justify-content:space-between;align-items:center;padding:3px 0}
   .tie .sl + .sl{border-top:1px solid rgba(255,255,255,.06)}
-  .tie .sl .s{color:var(--gold);font-weight:700}
   .tie.final{border-color:var(--gold);background:linear-gradient(180deg,#103840,#0e2a30)}
   .tie.final .gm{color:var(--gold)}
   .champ{margin-top:14px;text-align:center;background:linear-gradient(180deg,#103840,#0c2429);
@@ -157,73 +155,73 @@
   .champ small{color:var(--muted);text-transform:uppercase;letter-spacing:1px;font-size:11px}
   .champ b{display:block;font-size:20px;color:var(--gold);margin-top:4px}
 
+  .pathnote{color:var(--muted);font-size:13px;margin-top:14px;line-height:1.6}
   footer{border-top:1px solid var(--line);padding:22px 16px 40px;text-align:center;color:var(--muted);font-size:12px}
   footer a{color:var(--muted)}
   .src{font-size:11px;margin-top:8px;line-height:1.7}
-  .hide{display:none!important}
 </style>
 </head>
 <body>
 
 <header class="hero">
   <div class="wrap">
-    <h1>🏆 Copa do Mundo FIFA <span class="b">2026</span></h1>
-    <p class="sub">O guia completo: todos os jogos com <b>horário de Brasília</b>, classificação dos 12 grupos (atualizável), chaveamento do mata-mata (16 avos → final) e links para os melhores momentos de cada partida.</p>
+    <button id="langBtn" class="lang-btn"></button>
+    <h1 data-i18n-html="hero_title"></h1>
+    <p class="sub" data-i18n-html="hero_sub"></p>
     <div class="hosts">
-      <span>🇺🇸 Estados Unidos</span><span>🇨🇦 Canadá</span><span>🇲🇽 México</span>
-      <span>📅 11 jun – 19 jul 2026</span><span>👥 48 seleções · 104 jogos</span>
+      <span data-i18n="host1"></span><span data-i18n="host2"></span><span data-i18n="host3"></span>
+      <span data-i18n="host4"></span><span data-i18n="host5"></span>
     </div>
     <div class="countdown" id="countdown"></div>
+    <div class="livestatus" id="liveStatus"></div>
   </div>
 </header>
 
 <nav class="tabs">
   <div class="wrap">
-    <button data-view="proximos" class="active">⏭️ Próximos Jogos</button>
-    <button data-view="grupos">📊 Grupos & Classificação</button>
-    <button data-view="jogos">📅 Todos os Jogos</button>
-    <button data-view="mata">🗝️ Chaveamento (Mata-mata)</button>
-    <button data-view="brasil">🇧🇷 Caminho do Brasil</button>
+    <button data-view="proximos" class="active" data-i18n="tab_prox"></button>
+    <button data-view="grupos" data-i18n="tab_grupos"></button>
+    <button data-view="jogos" data-i18n="tab_jogos"></button>
+    <button data-view="mata" data-i18n="tab_mata"></button>
+    <button data-view="brasil" data-i18n="tab_brasil"></button>
+    <button data-view="uruguai" data-i18n="tab_uruguai"></button>
   </div>
 </nav>
 
 <main class="wrap">
-  <!-- PRÓXIMOS JOGOS -->
   <section class="view active" id="view-proximos">
     <div class="toolbar">
-      <strong style="font-size:14px">⏭️ Próximos jogos</strong>
+      <strong style="font-size:14px" data-i18n="prox_title"></strong>
       <div class="spacer"></div>
       <span id="upcomingCount" style="color:var(--muted);font-size:13px"></span>
     </div>
     <div id="upcomingList"></div>
   </section>
 
-  <!-- GRUPOS -->
   <section class="view" id="view-grupos">
     <div class="toolbar">
-      <strong style="font-size:14px">12 grupos · 48 seleções</strong>
+      <strong style="font-size:14px" data-i18n="grp_summary"></strong>
       <div class="spacer"></div>
-      <button class="btn ghost" id="resetBtn">↺ Limpar placares</button>
+      <button class="btn ghost" id="resetBtn" data-i18n="btn_reset"></button>
     </div>
     <div class="grid" id="groupsGrid"></div>
   </section>
 
-  <!-- JOGOS -->
   <section class="view" id="view-jogos">
     <div class="toolbar">
-      <input type="text" id="search" placeholder="🔎 Buscar seleção (ex.: Brasil, Argentina)..." />
+      <input type="text" id="search" data-i18n-ph="search_ph" />
       <select id="filterGroup">
-        <option value="">Todos os grupos</option>
+        <option value="" data-i18n="f_allgroups"></option>
       </select>
       <select id="filterPhase">
-        <option value="">Todas as fases</option>
-        <option value="grupos">Fase de grupos</option>
-        <option value="32">16 avos de final</option>
-        <option value="16">Oitavas de final</option>
-        <option value="quartas">Quartas de final</option>
-        <option value="semi">Semifinais</option>
-        <option value="3lugar">Disputa de 3º lugar</option>
-        <option value="final">Final</option>
+        <option value="" data-i18n="f_allphases"></option>
+        <option value="grupos" data-i18n="f_grupos"></option>
+        <option value="32" data-i18n="f_16"></option>
+        <option value="16" data-i18n="f_oitavas"></option>
+        <option value="quartas" data-i18n="f_quartas"></option>
+        <option value="semi" data-i18n="f_semi"></option>
+        <option value="3lugar" data-i18n="f_3lugar"></option>
+        <option value="final" data-i18n="f_final"></option>
       </select>
       <div class="spacer"></div>
       <span id="matchCount" style="color:var(--muted);font-size:13px"></span>
@@ -231,64 +229,55 @@
     <div id="matchList"></div>
   </section>
 
-  <!-- MATA-MATA -->
   <section class="view" id="view-mata">
     <div class="toolbar">
-      <strong style="font-size:14px">Chaveamento — do mata-mata à final</strong>
+      <strong style="font-size:14px" data-i18n="mata_title"></strong>
       <div class="spacer"></div>
-      <span style="color:var(--muted);font-size:12px">28 jun → 19 jul · arraste para o lado ↔</span>
+      <span style="color:var(--muted);font-size:12px" data-i18n="mata_hint"></span>
     </div>
-    <div class="note" style="margin:0 0 16px">ℹ️ A estrutura (16 avos → oitavas → quartas → semis → final) e as datas são oficiais. Os <b>confrontos exatos dos 16 avos de final</b> — incluindo quais 8 terceiros colocados avançam — são definidos pela FIFA <b>após o término da fase de grupos</b>; os pareamentos abaixo são ilustrativos das posições.</div>
-    <div class="bracket-scroll">
-      <div class="bracket" id="bracket"></div>
-    </div>
+    <div class="note" style="margin:0 0 16px" data-i18n-html="mata_note"></div>
+    <div class="bracket-scroll"><div class="bracket" id="bracket"></div></div>
     <div class="champ">
-      <small>🏆 Campeão da Copa do Mundo 2026</small>
-      <b>Vencedor do Jogo 104 — 19/07, MetLife Stadium (Nova Jersey)</b>
+      <small data-i18n="champ_small"></small>
+      <b data-i18n="champ_text"></b>
     </div>
   </section>
 
-  <!-- BRASIL -->
   <section class="view" id="view-brasil">
-    <div class="toolbar"><strong style="font-size:14px">🇧🇷 Seleção Brasileira — Grupo C</strong></div>
+    <div class="toolbar"><strong style="font-size:14px" data-i18n="path_brasil_title"></strong></div>
     <div id="brasilPath"></div>
+  </section>
+
+  <section class="view" id="view-uruguai">
+    <div class="toolbar"><strong style="font-size:14px" data-i18n="path_uruguai_title"></strong></div>
+    <div id="uruguaiPath"></div>
   </section>
 </main>
 
-<footer>
-  Página criada para fins informativos · Dados do sorteio da FIFA (Washington, 05/12/2025) e do calendário oficial.<br/>
-  <div class="src">
-    Fontes: <a href="https://www.fifa.com/pt/tournaments/mens/worldcup/canadamexicousa2026" target="_blank" rel="noopener">FIFA.com</a> ·
-    <a href="https://en.wikipedia.org/wiki/2026_FIFA_World_Cup" target="_blank" rel="noopener">Wikipedia — 2026 FIFA World Cup</a> ·
-    <a href="https://en.wikipedia.org/wiki/2026_FIFA_World_Cup_knockout_stage" target="_blank" rel="noopener">Knockout stage</a> ·
-    <a href="https://www.olympics.com/pt/noticias/copa-do-mundo-2026-grupos-datas-chaveamento" target="_blank" rel="noopener">Olympics.com</a>
-  </div>
-</footer>
+<footer data-i18n-html="footer"></footer>
 
 <script>
-/* ====================== DADOS ====================== */
+/* ====================== SELEÇÕES (pt, flag, es) ====================== */
 const T = {
-  MEX:["México","🇲🇽"], RSA:["África do Sul","🇿🇦"], KOR:["Coreia do Sul","🇰🇷"], CZE:["Tchéquia","🇨🇿"],
-  CAN:["Canadá","🇨🇦"], BIH:["Bósnia e Herzeg.","🇧🇦"], QAT:["Catar","🇶🇦"], SUI:["Suíça","🇨🇭"],
-  BRA:["Brasil","🇧🇷"], MAR:["Marrocos","🇲🇦"], HAI:["Haiti","🇭🇹"], SCO:["Escócia","🏴󠁧󠁢󠁳󠁣󠁴󠁿"],
-  USA:["Estados Unidos","🇺🇸"], PAR:["Paraguai","🇵🇾"], AUS:["Austrália","🇦🇺"], TUR:["Turquia","🇹🇷"],
-  GER:["Alemanha","🇩🇪"], CUW:["Curaçao","🇨🇼"], CIV:["Costa do Marfim","🇨🇮"], ECU:["Equador","🇪🇨"],
-  NED:["Países Baixos","🇳🇱"], JPN:["Japão","🇯🇵"], SWE:["Suécia","🇸🇪"], TUN:["Tunísia","🇹🇳"],
-  BEL:["Bélgica","🇧🇪"], EGY:["Egito","🇪🇬"], IRN:["Irã","🇮🇷"], NZL:["Nova Zelândia","🇳🇿"],
-  ESP:["Espanha","🇪🇸"], CPV:["Cabo Verde","🇨🇻"], KSA:["Arábia Saudita","🇸🇦"], URU:["Uruguai","🇺🇾"],
-  FRA:["França","🇫🇷"], SEN:["Senegal","🇸🇳"], IRQ:["Iraque","🇮🇶"], NOR:["Noruega","🇳🇴"],
-  ARG:["Argentina","🇦🇷"], ALG:["Argélia","🇩🇿"], AUT:["Áustria","🇦🇹"], JOR:["Jordânia","🇯🇴"],
-  POR:["Portugal","🇵🇹"], COD:["RD Congo","🇨🇩"], UZB:["Uzbequistão","🇺🇿"], COL:["Colômbia","🇨🇴"],
-  ENG:["Inglaterra","🏴󠁧󠁢󠁥󠁮󠁧󠁿"], CRO:["Croácia","🇭🇷"], GHA:["Gana","🇬🇭"], PAN:["Panamá","🇵🇦"]
+  MEX:["México","🇲🇽","México"], RSA:["África do Sul","🇿🇦","Sudáfrica"], KOR:["Coreia do Sul","🇰🇷","Corea del Sur"], CZE:["Tchéquia","🇨🇿","Chequia"],
+  CAN:["Canadá","🇨🇦","Canadá"], BIH:["Bósnia e Herzeg.","🇧🇦","Bosnia y Herz."], QAT:["Catar","🇶🇦","Catar"], SUI:["Suíça","🇨🇭","Suiza"],
+  BRA:["Brasil","🇧🇷","Brasil"], MAR:["Marrocos","🇲🇦","Marruecos"], HAI:["Haiti","🇭🇹","Haití"], SCO:["Escócia","🏴󠁧󠁢󠁳󠁣󠁴󠁿","Escocia"],
+  USA:["Estados Unidos","🇺🇸","Estados Unidos"], PAR:["Paraguai","🇵🇾","Paraguay"], AUS:["Austrália","🇦🇺","Australia"], TUR:["Turquia","🇹🇷","Turquía"],
+  GER:["Alemanha","🇩🇪","Alemania"], CUW:["Curaçao","🇨🇼","Curazao"], CIV:["Costa do Marfim","🇨🇮","Costa de Marfil"], ECU:["Equador","🇪🇨","Ecuador"],
+  NED:["Países Baixos","🇳🇱","Países Bajos"], JPN:["Japão","🇯🇵","Japón"], SWE:["Suécia","🇸🇪","Suecia"], TUN:["Tunísia","🇹🇳","Túnez"],
+  BEL:["Bélgica","🇧🇪","Bélgica"], EGY:["Egito","🇪🇬","Egipto"], IRN:["Irã","🇮🇷","Irán"], NZL:["Nova Zelândia","🇳🇿","Nueva Zelanda"],
+  ESP:["Espanha","🇪🇸","España"], CPV:["Cabo Verde","🇨🇻","Cabo Verde"], KSA:["Arábia Saudita","🇸🇦","Arabia Saudí"], URU:["Uruguai","🇺🇾","Uruguay"],
+  FRA:["França","🇫🇷","Francia"], SEN:["Senegal","🇸🇳","Senegal"], IRQ:["Iraque","🇮🇶","Irak"], NOR:["Noruega","🇳🇴","Noruega"],
+  ARG:["Argentina","🇦🇷","Argentina"], ALG:["Argélia","🇩🇿","Argelia"], AUT:["Áustria","🇦🇹","Austria"], JOR:["Jordânia","🇯🇴","Jordania"],
+  POR:["Portugal","🇵🇹","Portugal"], COD:["RD Congo","🇨🇩","RD Congo"], UZB:["Uzbequistão","🇺🇿","Uzbekistán"], COL:["Colômbia","🇨🇴","Colombia"],
+  ENG:["Inglaterra","🏴󠁧󠁢󠁥󠁮󠁧󠁿","Inglaterra"], CRO:["Croácia","🇭🇷","Croacia"], GHA:["Gana","🇬🇭","Ghana"], PAN:["Panamá","🇵🇦","Panamá"]
 };
-// Grupos (sorteio FIFA 05/12/2025). Ordem = posições de sorteio 1..4.
 const GROUPS = {
   A:["MEX","RSA","KOR","CZE"], B:["CAN","BIH","QAT","SUI"], C:["BRA","MAR","HAI","SCO"],
   D:["USA","PAR","AUS","TUR"], E:["GER","CUW","CIV","ECU"], F:["NED","JPN","SWE","TUN"],
   G:["BEL","EGY","IRN","NZL"], H:["ESP","CPV","KSA","URU"], I:["FRA","SEN","IRQ","NOR"],
   J:["ARG","ALG","AUT","JOR"], K:["POR","COD","UZB","COL"], L:["ENG","CRO","GHA","PAN"]
 };
-// Datas das 3 rodadas por grupo (MD1,MD2,MD3). Grupo C confirmado; demais indicativos.
 const GDATES = {
   A:["2026-06-11","2026-06-17","2026-06-24"], B:["2026-06-11","2026-06-18","2026-06-24"],
   C:["2026-06-13","2026-06-19","2026-06-24"], D:["2026-06-12","2026-06-18","2026-06-25"],
@@ -297,25 +286,89 @@ const GDATES = {
   I:["2026-06-15","2026-06-21","2026-06-27"], J:["2026-06-15","2026-06-21","2026-06-27"],
   K:["2026-06-16","2026-06-22","2026-06-27"], L:["2026-06-16","2026-06-22","2026-06-27"]
 };
-// Esquema FIFA de uma chave de 4 (índices base-0): pares por rodada
 const SCHEME = [ [[0,1],[2,3]], [[0,2],[3,1]], [[3,0],[1,2]] ];
 const SLOTS = ["13h00","16h00","19h00","22h00"];
 const CITIES = ["Los Angeles","Dallas","Atlanta","Seattle","Houston","Kansas City",
   "Boston","Filadélfia","San Francisco","Cidade do México","Guadalajara","Monterrey","Toronto","Vancouver","Miami","Nova Jersey"];
-
-// Overrides confirmados (chave = "GRUPO-rodada-indiceJogo")
 const OVERRIDES = {
-  "A-0-0":{date:"2026-06-11",time:"16h00",venue:"Estádio Azteca · Cidade do México",conf:true}, // abertura MEX x RSA
-  "C-0-0":{date:"2026-06-13",time:"16h00",venue:"MetLife Stadium · Nova Jersey",conf:true},      // BRA x MAR
-  "C-1-0":{date:"2026-06-19",time:"21h30",venue:"Lincoln Financial Field · Filadélfia",conf:true},// BRA x HAI
-  "C-2-0":{date:"2026-06-24",time:"19h00",venue:"Hard Rock Stadium · Miami",conf:true}           // SCO x BRA
+  "A-0-0":{date:"2026-06-11",time:"16h00",venue:"Estádio Azteca · Cidade do México"},
+  "C-0-0":{date:"2026-06-13",time:"16h00",venue:"MetLife Stadium · Nova Jersey"},
+  "C-1-0":{date:"2026-06-19",time:"21h30",venue:"Lincoln Financial Field · Filadélfia"},
+  "C-2-0":{date:"2026-06-24",time:"19h00",venue:"Hard Rock Stadium · Miami"}
 };
 
-/* ============== GERAÇÃO DOS JOGOS DA FASE DE GRUPOS ============== */
-const MONTHS=["jan","fev","mar","abr","mai","jun","jul","ago","set","out","nov","dez"];
-const WD=["Dom","Seg","Ter","Qua","Qui","Sex","Sáb"];
-function fmtDate(iso){const d=new Date(iso+"T12:00:00");return {br:`${WD[d.getDay()]} ${String(d.getDate()).padStart(2,"0")}/${String(d.getMonth()+1).padStart(2,"0")}`, iso, d};}
-function ytLink(a,b){return "https://www.youtube.com/results?search_query="+encodeURIComponent(`melhores momentos ${T[a][0]} x ${T[b][0]} Copa do Mundo 2026`);}
+/* ====================== I18N ====================== */
+const DICT = {
+  pt:{
+    hero_title:'🏆 Copa do Mundo FIFA <span class="b">2026</span>',
+    hero_sub:'O guia completo: todos os jogos com <b>horário de Brasília</b>, classificação dos 12 grupos, chaveamento do mata-mata (16 avos → final) e os melhores momentos de cada partida.',
+    host1:'🇺🇸 Estados Unidos', host2:'🇨🇦 Canadá', host3:'🇲🇽 México', host4:'📅 11 jun – 19 jul 2026', host5:'👥 48 seleções · 104 jogos',
+    cd_days:'dias', cd_hours:'horas', cd_min:'min', live_now:'🟢 Em andamento', cd_sub:'Copa 2026',
+    live_on:'Resultados automáticos · atualizado às', live_off:'🟡 Modo manual (bolão) — sem fonte automática conectada',
+    tab_prox:'⏭️ Próximos Jogos', tab_grupos:'📊 Grupos & Classificação', tab_jogos:'📅 Todos os Jogos',
+    tab_mata:'🗝️ Chaveamento (Mata-mata)', tab_brasil:'🇧🇷 Caminho do Brasil', tab_uruguai:'🇺🇾 Caminho do Uruguai',
+    prox_title:'⏭️ Próximos jogos', upcoming_suffix:'jogo(s) por vir', next_badge:'PRÓXIMO JOGO', all_played:'Todos os jogos já foram realizados. 🏆',
+    grp_summary:'12 grupos · 48 seleções', btn_reset:'↺ Limpar placares',
+    search_ph:'🔎 Buscar seleção (ex.: Brasil, Argentina)...',
+    f_allgroups:'Todos os grupos', f_allphases:'Todas as fases', f_grupos:'Fase de grupos', f_16:'16 avos de final',
+    f_oitavas:'Oitavas de final', f_quartas:'Quartas de final', f_semi:'Semifinais', f_3lugar:'Disputa de 3º lugar', f_final:'Final',
+    count_suffix:'jogo(s)', group:'Grupo', group_phase:'Fase de grupos',
+    ph_16:'16 avos', ph_oitavas:'Oitavas', ph_quartas:'Quartas', ph_semi:'Semifinais', ph_3lugar:'3º lugar', ph_final:'Final',
+    th:['#','Seleção','P','J','V','E','D','GP','GC','SG'], legend_q1:'Classificado (1º e 2º)', legend_q3:'3º (pode avançar)',
+    replay:'Replay', live_match:'AO VIVO', game_word:'Jogo',
+    mata_title:'Chaveamento — do mata-mata à final', mata_hint:'28 jun → 19 jul · arraste para o lado ↔',
+    mata_note:'ℹ️ A estrutura (16 avos → oitavas → quartas → semis → final) e as datas são oficiais. Os <b>confrontos exatos dos 16 avos de final</b> — incluindo quais 8 terceiros colocados avançam — são definidos pela FIFA <b>após o término da fase de grupos</b>; os pareamentos abaixo são ilustrativos das posições.',
+    r_16:'16 avos', r_oitavas:'Oitavas', r_quartas:'Quartas', r_semi:'Semifinais', r_final:'Final',
+    winner_of:'Venc. Jogo', loser_of:'Perd. Jogo',
+    champ_small:'🏆 Campeão da Copa do Mundo 2026', champ_text:'Vencedor do Jogo 104 — 19/07, MetLife Stadium (Nova Jersey)',
+    path_brasil_title:'🇧🇷 Seleção Brasileira — Grupo C', path_uruguai_title:'🇺🇾 Seleção Uruguaia — Grupo H',
+    path_note:'Se avançar, {TEAM} disputa os <b>16 avos de final</b> (28/06–03/07), seguindo para oitavas (4–7/07), quartas (9–11/07), semifinais (14–15/07) e a <b>grande final em 19/07</b>, no MetLife Stadium (Nova Jersey). O caminho exato depende da posição final no grupo — veja a aba <b>Chaveamento</b>.',
+    yt_q:'melhores momentos', yt_vs:'x',
+    wkS:["Dom","Seg","Ter","Qua","Qui","Sex","Sáb"],
+    wkL:["domingo","segunda","terça","quarta","quinta","sexta","sábado"],
+    mo:["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"],
+    footer:'Página criada para fins informativos · Dados do sorteio da FIFA (Washington, 05/12/2025) e do calendário oficial.<br/><div class="src">Fontes: <a href="https://www.fifa.com/pt/tournaments/mens/worldcup/canadamexicousa2026" target="_blank" rel="noopener">FIFA.com</a> · <a href="https://en.wikipedia.org/wiki/2026_FIFA_World_Cup" target="_blank" rel="noopener">Wikipedia</a> · <a href="https://en.wikipedia.org/wiki/2026_FIFA_World_Cup_knockout_stage" target="_blank" rel="noopener">Knockout stage</a></div>'
+  },
+  es:{
+    hero_title:'🏆 Copa del Mundo FIFA <span class="b">2026</span>',
+    hero_sub:'La guía completa: todos los partidos con <b>horario de Brasilia</b>, clasificación de los 12 grupos, cuadro de eliminatorias (16avos → final) y los mejores momentos de cada partido.',
+    host1:'🇺🇸 Estados Unidos', host2:'🇨🇦 Canadá', host3:'🇲🇽 México', host4:'📅 11 jun – 19 jul 2026', host5:'👥 48 selecciones · 104 partidos',
+    cd_days:'días', cd_hours:'horas', cd_min:'min', live_now:'🟢 En curso', cd_sub:'Mundial 2026',
+    live_on:'Resultados automáticos · actualizado a las', live_off:'🟡 Modo manual (quiniela) — sin fuente automática conectada',
+    tab_prox:'⏭️ Próximos Partidos', tab_grupos:'📊 Grupos y Clasificación', tab_jogos:'📅 Todos los Partidos',
+    tab_mata:'🗝️ Cuadro (Eliminatorias)', tab_brasil:'🇧🇷 Camino de Brasil', tab_uruguai:'🇺🇾 Camino de Uruguay',
+    prox_title:'⏭️ Próximos partidos', upcoming_suffix:'partido(s) por venir', next_badge:'PRÓXIMO PARTIDO', all_played:'Todos los partidos ya se jugaron. 🏆',
+    grp_summary:'12 grupos · 48 selecciones', btn_reset:'↺ Borrar marcadores',
+    search_ph:'🔎 Buscar selección (ej.: Brasil, Argentina)...',
+    f_allgroups:'Todos los grupos', f_allphases:'Todas las fases', f_grupos:'Fase de grupos', f_16:'16avos de final',
+    f_oitavas:'Octavos de final', f_quartas:'Cuartos de final', f_semi:'Semifinales', f_3lugar:'Tercer puesto', f_final:'Final',
+    count_suffix:'partido(s)', group:'Grupo', group_phase:'Fase de grupos',
+    ph_16:'16avos', ph_oitavas:'Octavos', ph_quartas:'Cuartos', ph_semi:'Semifinales', ph_3lugar:'3º puesto', ph_final:'Final',
+    th:['#','Selección','PTS','PJ','G','E','P','GF','GC','DG'], legend_q1:'Clasificado (1º y 2º)', legend_q3:'3º (puede avanzar)',
+    replay:'Resumen', live_match:'EN VIVO', game_word:'Partido',
+    mata_title:'Cuadro — de las eliminatorias a la final', mata_hint:'28 jun → 19 jul · desliza al lado ↔',
+    mata_note:'ℹ️ La estructura (16avos → octavos → cuartos → semis → final) y las fechas son oficiales. Los <b>cruces exactos de los 16avos de final</b> — incluyendo qué 8 terceros avanzan — los define la FIFA <b>tras finalizar la fase de grupos</b>; los emparejamientos de abajo son ilustrativos de las posiciones.',
+    r_16:'16avos', r_oitavas:'Octavos', r_quartas:'Cuartos', r_semi:'Semifinales', r_final:'Final',
+    winner_of:'Ganador Part.', loser_of:'Perdedor Part.',
+    champ_small:'🏆 Campeón de la Copa del Mundo 2026', champ_text:'Ganador del Partido 104 — 19/07, MetLife Stadium (Nueva Jersey)',
+    path_brasil_title:'🇧🇷 Selección de Brasil — Grupo C', path_uruguai_title:'🇺🇾 Selección de Uruguay — Grupo H',
+    path_note:'Si avanza, {TEAM} jugará los <b>16avos de final</b> (28/06–03/07), siguiendo a octavos (4–7/07), cuartos (9–11/07), semifinales (14–15/07) y la <b>gran final el 19/07</b>, en el MetLife Stadium (Nueva Jersey). El camino exacto depende de la posición final en el grupo — mira la pestaña <b>Cuadro</b>.',
+    yt_q:'resumen', yt_vs:'vs',
+    wkS:["Dom","Lun","Mar","Mié","Jue","Vie","Sáb"],
+    wkL:["domingo","lunes","martes","miércoles","jueves","viernes","sábado"],
+    mo:["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"],
+    footer:'Página con fines informativos · Datos del sorteo de la FIFA (Washington, 05/12/2025) y del calendario oficial.<br/><div class="src">Fuentes: <a href="https://www.fifa.com/es/tournaments/mens/worldcup/canadamexicousa2026" target="_blank" rel="noopener">FIFA.com</a> · <a href="https://en.wikipedia.org/wiki/2026_FIFA_World_Cup" target="_blank" rel="noopener">Wikipedia</a> · <a href="https://en.wikipedia.org/wiki/2026_FIFA_World_Cup_knockout_stage" target="_blank" rel="noopener">Knockout stage</a></div>'
+  }
+};
+let LANG = localStorage.getItem("copa2026_lang") || "pt";
+function t(k){return DICT[LANG][k];}
+function tn(c){return T[c][LANG==="es"?2:0];}
+
+/* ====================== GERAÇÃO DOS JOGOS ====================== */
+function fmtDate(iso){const d=new Date(iso+"T12:00:00");
+  return {br:`${t("wkS")[d.getDay()]} ${String(d.getDate()).padStart(2,"0")}/${String(d.getMonth()+1).padStart(2,"0")}`, d};}
+function longDate(iso){const d=new Date(iso+"T12:00:00");return `${t("wkL")[d.getDay()]}, ${d.getDate()} de ${t("mo")[d.getMonth()]}`;}
+function ytLink(a,b){return "https://www.youtube.com/results?search_query="+encodeURIComponent(`${t("yt_q")} ${tn(a)} ${t("yt_vs")} ${tn(b)} ${LANG==="es"?"Mundial":"Copa do Mundo"} 2026`);}
 
 let MATCHES=[]; let mid=1; let cityI=0;
 Object.keys(GROUPS).forEach(g=>{
@@ -323,261 +376,230 @@ Object.keys(GROUPS).forEach(g=>{
   SCHEME.forEach((round,ri)=>{
     round.forEach((pair,pi)=>{
       const home=tm[pair[0]], away=tm[pair[1]];
-      const key=`${g}-${ri}-${pi}`;
-      const ov=OVERRIDES[key]||{};
-      const date=ov.date||GDATES[g][ri];
-      const time=ov.time||SLOTS[(ri*2+pi)%4];
-      const venue=ov.venue||(CITIES[(cityI++)%CITIES.length]);
-      MATCHES.push({id:mid++,phase:"grupos",group:g,home,away,date,time,venue,conf:!!ov.conf});
+      const ov=OVERRIDES[`${g}-${ri}-${pi}`]||{};
+      MATCHES.push({id:mid++,phase:"grupos",group:g,home,away,
+        date:ov.date||GDATES[g][ri], time:ov.time||SLOTS[(ri*2+pi)%4], venue:ov.venue||CITIES[(cityI++)%CITIES.length]});
     });
   });
 });
 
 /* ====================== MATA-MATA ====================== */
-// Estrutura oficial: 1º+2º de cada grupo + 8 melhores 3ºs. Confrontos exatos definidos após a fase de grupos.
 const R32=[
- {id:73,a:"1º Grupo A",b:"3º (C/E/F/H/I/J)",date:"2026-06-28"},
- {id:74,a:"1º Grupo C",b:"2º Grupo F",date:"2026-06-28"},
- {id:75,a:"1º Grupo E",b:"2º Grupo I",date:"2026-06-29"},
- {id:76,a:"1º Grupo D",b:"3º (B/E/F/I)",date:"2026-06-29"},
- {id:77,a:"1º Grupo B",b:"3º (E/F/G/I)",date:"2026-06-30"},
- {id:78,a:"1º Grupo F",b:"2º Grupo C",date:"2026-06-30"},
- {id:79,a:"1º Grupo I",b:"2º Grupo E",date:"2026-07-01"},
- {id:80,a:"1º Grupo L",b:"3º (E/H/I/J)",date:"2026-07-01"},
- {id:81,a:"1º Grupo G",b:"2º Grupo H",date:"2026-07-02"},
- {id:82,a:"1º Grupo K",b:"3º (D/E/I/L)",date:"2026-07-02"},
- {id:83,a:"1º Grupo J",b:"2º Grupo L",date:"2026-07-02"},
- {id:84,a:"1º Grupo H",b:"2º Grupo J",date:"2026-07-03"},
- {id:85,a:"2º Grupo A",b:"2º Grupo K",date:"2026-07-03"},
- {id:86,a:"2º Grupo B",b:"2º Grupo G",date:"2026-07-03"},
- {id:87,a:"2º Grupo D",b:"3º (A/B/C/D)",date:"2026-06-28"},
- {id:88,a:"2º Grupo F",b:"2º Grupo I",date:"2026-06-29"}
+ {id:73,a:"1º Grupo A",b:"3º (C/E/F/H/I/J)",date:"2026-06-28"},{id:74,a:"1º Grupo C",b:"2º Grupo F",date:"2026-06-28"},
+ {id:75,a:"1º Grupo E",b:"2º Grupo I",date:"2026-06-29"},{id:76,a:"1º Grupo D",b:"3º (B/E/F/I)",date:"2026-06-29"},
+ {id:77,a:"1º Grupo B",b:"3º (E/F/G/I)",date:"2026-06-30"},{id:78,a:"1º Grupo F",b:"2º Grupo C",date:"2026-06-30"},
+ {id:79,a:"1º Grupo I",b:"2º Grupo E",date:"2026-07-01"},{id:80,a:"1º Grupo L",b:"3º (E/H/I/J)",date:"2026-07-01"},
+ {id:81,a:"1º Grupo G",b:"2º Grupo H",date:"2026-07-02"},{id:82,a:"1º Grupo K",b:"3º (D/E/I/L)",date:"2026-07-02"},
+ {id:83,a:"1º Grupo J",b:"2º Grupo L",date:"2026-07-02"},{id:84,a:"1º Grupo H",b:"2º Grupo J",date:"2026-07-03"},
+ {id:85,a:"2º Grupo A",b:"2º Grupo K",date:"2026-07-03"},{id:86,a:"2º Grupo B",b:"2º Grupo G",date:"2026-07-03"},
+ {id:87,a:"2º Grupo D",b:"3º (A/B/C/D)",date:"2026-06-28"},{id:88,a:"2º Grupo F",b:"2º Grupo I",date:"2026-06-29"}
 ];
 const R16=[
- {id:89,a:"Venc. Jogo 73",b:"Venc. Jogo 74",date:"2026-07-04"},
- {id:90,a:"Venc. Jogo 75",b:"Venc. Jogo 76",date:"2026-07-04"},
- {id:91,a:"Venc. Jogo 77",b:"Venc. Jogo 78",date:"2026-07-05"},
- {id:92,a:"Venc. Jogo 79",b:"Venc. Jogo 80",date:"2026-07-05"},
- {id:93,a:"Venc. Jogo 81",b:"Venc. Jogo 82",date:"2026-07-06"},
- {id:94,a:"Venc. Jogo 83",b:"Venc. Jogo 84",date:"2026-07-06"},
- {id:95,a:"Venc. Jogo 85",b:"Venc. Jogo 86",date:"2026-07-07"},
- {id:96,a:"Venc. Jogo 87",b:"Venc. Jogo 88",date:"2026-07-07"}
+ {id:89,w:[73,74],date:"2026-07-04"},{id:90,w:[75,76],date:"2026-07-04"},{id:91,w:[77,78],date:"2026-07-05"},{id:92,w:[79,80],date:"2026-07-05"},
+ {id:93,w:[81,82],date:"2026-07-06"},{id:94,w:[83,84],date:"2026-07-06"},{id:95,w:[85,86],date:"2026-07-07"},{id:96,w:[87,88],date:"2026-07-07"}
 ];
 const QF=[
- {id:97,a:"Venc. Jogo 89",b:"Venc. Jogo 90",date:"2026-07-09"},
- {id:98,a:"Venc. Jogo 91",b:"Venc. Jogo 92",date:"2026-07-10"},
- {id:99,a:"Venc. Jogo 93",b:"Venc. Jogo 94",date:"2026-07-11"},
- {id:100,a:"Venc. Jogo 95",b:"Venc. Jogo 96",date:"2026-07-11"}
+ {id:97,w:[89,90],date:"2026-07-09"},{id:98,w:[91,92],date:"2026-07-10"},{id:99,w:[93,94],date:"2026-07-11"},{id:100,w:[95,96],date:"2026-07-11"}
 ];
-const SF=[
- {id:101,a:"Venc. Jogo 97",b:"Venc. Jogo 98",date:"2026-07-14",venue:"Dallas"},
- {id:102,a:"Venc. Jogo 99",b:"Venc. Jogo 100",date:"2026-07-15",venue:"Atlanta"}
-];
-const TP={id:103,a:"Perd. Jogo 101",b:"Perd. Jogo 102",date:"2026-07-18",venue:"Miami"};
-const FINAL={id:104,a:"Venc. Jogo 101",b:"Venc. Jogo 102",date:"2026-07-19",venue:"MetLife · Nova Jersey"};
+const SF=[ {id:101,w:[97,98],date:"2026-07-14",venue:"Dallas"}, {id:102,w:[99,100],date:"2026-07-15",venue:"Atlanta"} ];
+const TP={id:103,l:[101,102],date:"2026-07-18",venue:"Miami"};
+const FINAL={id:104,w:[101,102],date:"2026-07-19",venue:"MetLife · Nova Jersey"};
 
-// adiciona mata-mata à lista geral de jogos
-function pushKO(arr,phase,label){arr.forEach(m=>MATCHES.push({id:m.id,phase,phaseLabel:label,home:null,away:null,slotA:m.a,slotB:m.b,date:m.date,time:"—",venue:m.venue||"A definir",conf:false}));}
-pushKO(R32,"32","16 avos de final");
-pushKO(R16,"16","Oitavas de final");
-pushKO(QF,"quartas","Quartas de final");
-pushKO(SF,"semi","Semifinais");
-pushKO([TP],"3lugar","Disputa de 3º lugar");
-pushKO([FINAL],"final","Final");
+function pushKO(arr,phase){arr.forEach(m=>MATCHES.push({id:m.id,phase,home:null,away:null,slotA:m.a,slotB:m.b,date:m.date,time:"—",venue:m.venue||"A definir"}));}
+pushKO(R32,"32"); pushKO(R16,"16"); pushKO(QF,"quartas"); pushKO(SF,"semi"); pushKO([TP],"3lugar"); pushKO([FINAL],"final");
 
-/* ====================== RESULTADOS (localStorage) ====================== */
+/* ====================== RESULTADOS: manual + automático ====================== */
 const LS_KEY="copa2026_results_v1";
-let RESULTS=JSON.parse(localStorage.getItem(LS_KEY)||"{}");
+let RESULTS=JSON.parse(localStorage.getItem(LS_KEY)||"{}");   // bolão manual
+let LIVE=null;                                                 // resultados.json (robô)
 function saveResults(){localStorage.setItem(LS_KEY,JSON.stringify(RESULTS));}
+function getScore(id){
+  const L=LIVE&&LIVE.jogos&&LIVE.jogos[id];
+  if(L && L.casa!=null && L.fora!=null) return {a:L.casa,b:L.fora,off:true,status:L.status||"ENCERRADO"};
+  const r=RESULTS[id];
+  if(r && r[0]!==""&&r[1]!==""&&r[0]!=null&&r[1]!=null) return {a:+r[0],b:+r[1],off:false,status:"MANUAL"};
+  return {a:"",b:"",off:false,status:null};
+}
+function manualVal(id,i){return RESULTS[id]?RESULTS[id][i]:"";}
+
+/* ====================== HELPERS DE JOGO ====================== */
+function phaseTag(m){return m.phase==="grupos"?`${t("group")} ${m.group}`:t({"32":"ph_16","16":"ph_oitavas","quartas":"ph_quartas","semi":"ph_semi","3lugar":"ph_3lugar","final":"ph_final"}[m.phase]);}
+function matchDT(m){let hh=12,mm=0;const x=(m.time||"").match(/(\d{1,2})h(\d{2})?/);if(x){hh=+x[1];mm=x[2]?+x[2]:0;}
+  return new Date(m.date+"T"+String(hh).padStart(2,"0")+":"+String(mm).padStart(2,"0")+":00");}
+function isPast(m){const s=getScore(m.id);if(s.off&&s.status==="ENCERRADO")return true;return matchDT(m).getTime()+2*3600*1000<Date.now();}
+function isLive(m){const s=getScore(m.id);return s.off&&s.status==="AO_VIVO";}
+function sortMatches(list){return list.sort((a,b)=> matchDT(a)-matchDT(b) || (a.group||"Z").localeCompare(b.group||"Z") || a.id-b.id);}
+function sideName(m,w){const c=w==="a"?m.home:m.away;return c?`<span class="flag">${T[c][1]}</span>${tn(c)}`:`<span style="color:var(--muted)">${w==="a"?m.slotA:m.slotB}</span>`;}
 
 /* ====================== RENDER: GRUPOS ====================== */
 function computeStandings(g){
-  const tm=GROUPS[g];
-  const st={}; tm.forEach(c=>st[c]={c,P:0,J:0,V:0,E:0,D:0,GP:0,GC:0});
+  const st={}; GROUPS[g].forEach(c=>st[c]={c,P:0,J:0,V:0,E:0,D:0,GP:0,GC:0});
   MATCHES.filter(m=>m.phase==="grupos"&&m.group===g).forEach(m=>{
-    const r=RESULTS[m.id]; if(!r||r[0]===""||r[1]===""||r[0]==null||r[1]==null)return;
-    const a=parseInt(r[0]),b=parseInt(r[1]); if(isNaN(a)||isNaN(b))return;
+    const s=getScore(m.id); if(s.a===""||s.b==="")return;
+    const a=+s.a,b=+s.b; if(isNaN(a)||isNaN(b))return;
     const H=st[m.home],A=st[m.away];
     H.J++;A.J++;H.GP+=a;H.GC+=b;A.GP+=b;A.GC+=a;
-    if(a>b){H.V++;A.D++;H.P+=3;} else if(a<b){A.V++;H.D++;A.P+=3;} else {H.E++;A.E++;H.P++;A.P++;}
+    if(a>b){H.V++;A.D++;H.P+=3;}else if(a<b){A.V++;H.D++;A.P+=3;}else{H.E++;A.E++;H.P++;A.P++;}
   });
-  return Object.values(st).sort((x,y)=> y.P-x.P || (y.GP-y.GC)-(x.GP-x.GC) || y.GP-x.GP || T[x.c][0].localeCompare(T[y.c][0]));
+  return Object.values(st).sort((x,y)=> y.P-x.P || (y.GP-y.GC)-(x.GP-x.GC) || y.GP-x.GP || tn(x.c).localeCompare(tn(y.c)));
 }
-function teamSpan(c){return `<span class="flag">${T[c][1]}</span>${T[c][0]}`;}
-
 function renderGroups(){
   const grid=document.getElementById("groupsGrid"); grid.innerHTML="";
+  const H=t("th");
   Object.keys(GROUPS).forEach(g=>{
     const st=computeStandings(g);
     const rows=st.map((r,i)=>`<tr class="${i<2?'q1':(i===2?'q3':'')}">
-      <td class="pos">${i+1}</td>
-      <td class="team"><span class="flag">${T[r.c][1]}</span>${T[r.c][0]}</td>
+      <td class="pos">${i+1}</td><td class="team"><span class="flag">${T[r.c][1]}</span>${tn(r.c)}</td>
       <td><b>${r.P}</b></td><td>${r.J}</td><td>${r.V}</td><td>${r.E}</td><td>${r.D}</td>
-      <td>${r.GP}</td><td>${r.GC}</td><td>${(r.GP-r.GC>0?'+':'')+(r.GP-r.GC)}</td>
-    </tr>`).join("");
-    const ms=MATCHES.filter(m=>m.phase==="grupos"&&m.group===g).map(m=>matchRowMini(m)).join("");
+      <td>${r.GP}</td><td>${r.GC}</td><td>${(r.GP-r.GC>0?'+':'')+(r.GP-r.GC)}</td></tr>`).join("");
+    const ms=MATCHES.filter(m=>m.phase==="grupos"&&m.group===g).map(matchRowMini).join("");
     const card=document.createElement("div"); card.className="gcard";
     card.innerHTML=`
-      <h3>Grupo ${g} <span class="tag">${GROUPS[g].map(c=>T[c][1]).join(" ")}</span></h3>
-      <table class="standings">
-        <thead><tr><th>#</th><th style="text-align:left">Seleção</th><th>P</th><th>J</th><th>V</th><th>E</th><th>D</th><th>GP</th><th>GC</th><th>SG</th></tr></thead>
-        <tbody>${rows}</tbody>
-      </table>
-      <div class="legend"><span><i class="g"></i>Classificado (1º e 2º)</span><span><i class="y"></i>3º (pode avançar)</span></div>
+      <h3>${t("group")} ${g} <span class="tag">${GROUPS[g].map(c=>T[c][1]).join(" ")}</span></h3>
+      <table class="standings"><thead><tr>
+        <th>${H[0]}</th><th style="text-align:left">${H[1]}</th><th>${H[2]}</th><th>${H[3]}</th><th>${H[4]}</th>
+        <th>${H[5]}</th><th>${H[6]}</th><th>${H[7]}</th><th>${H[8]}</th><th>${H[9]}</th>
+      </tr></thead><tbody>${rows}</tbody></table>
+      <div class="legend"><span><i class="g"></i>${t("legend_q1")}</span><span><i class="y"></i>${t("legend_q3")}</span></div>
       <div class="matches">${ms}</div>`;
     grid.appendChild(card);
   });
 }
 function matchRowMini(m){
-  const dt=fmtDate(m.date); const r=RESULTS[m.id]||["",""];
+  const dt=fmtDate(m.date); const s=getScore(m.id); const locked=s.off;
+  const liveTag=isLive(m)?` <span style="color:#ff7a7a;font-weight:800;font-size:9px">🔴 ${t("live_match")}</span>`:"";
+  const inp=(i)=> locked
+    ? `<input type="number" class="locked" value="${i===0?s.a:s.b}" disabled />`
+    : `<input type="number" min="0" data-mid="${m.id}" data-i="${i}" value="${manualVal(m.id,i)}" />`;
   return `<div class="match">
-    <div class="dt"><b>${dt.br}</b>${m.time}<span class="venue">${m.venue}</span></div>
+    <div class="dt"><b>${dt.br}</b>${m.time}${liveTag}<span class="venue">${m.venue}</span></div>
     <div class="teams">
-      <div class="side home"><span class="nm">${T[m.home][0]}</span><span class="flag">${T[m.home][1]}</span></div>
-      <div class="score">
-        <input type="number" min="0" data-mid="${m.id}" data-i="0" value="${r[0]}" />
-        <span class="x">x</span>
-        <input type="number" min="0" data-mid="${m.id}" data-i="1" value="${r[1]}" />
-      </div>
-      <div class="side away"><span class="flag">${T[m.away][1]}</span><span class="nm">${T[m.away][0]}</span></div>
+      <div class="side home"><span class="nm">${tn(m.home)}</span><span class="flag">${T[m.home][1]}</span></div>
+      <div class="score">${inp(0)}<span class="x">x</span>${inp(1)}</div>
+      <div class="side away"><span class="flag">${T[m.away][1]}</span><span class="nm">${tn(m.away)}</span></div>
     </div>
-    <a class="yt" href="${ytLink(m.home,m.away)}" target="_blank" rel="noopener" title="Melhores momentos">▶</a>
+    <a class="yt" href="${ytLink(m.home,m.away)}" target="_blank" rel="noopener" title="${t('replay')}">▶</a>
   </div>`;
 }
 
-/* ====================== RENDER: JOGOS (passado/futuro) ====================== */
-function sideName(m,which){
-  const c=which==="a"?m.home:m.away;
-  if(c)return `<span class="flag">${T[c][1]}</span>${T[c][0]}`;
-  return `<span style="color:var(--muted)">${which==="a"?m.slotA:m.slotB}</span>`;
-}
-function matchDT(m){
-  let hh=12,mm=0; const t=(m.time||"").match(/(\d{1,2})h(\d{2})?/);
-  if(t){hh=+t[1]; mm=t[2]?+t[2]:0;}
-  return new Date(m.date+"T"+String(hh).padStart(2,"0")+":"+String(mm).padStart(2,"0")+":00");
-}
-function isPast(m){ return matchDT(m).getTime()+2*3600*1000 < Date.now(); } // ~2h após o início = encerrado
-function sortMatches(list){ // por horário e, em seguida, por grupo
-  return list.sort((a,b)=> matchDT(a)-matchDT(b) || (a.group||"Z").localeCompare(b.group||"Z") || a.id-b.id);
-}
+/* ====================== RENDER: LINHA DE JOGO (passado/futuro/ao vivo) ====================== */
 function rowHTML(m){
-  const phaseTag = m.phase==="grupos"?`Grupo ${m.group}`:m.phaseLabel;
-  const past=isPast(m);
+  const s=getScore(m.id); const live=isLive(m); const done=isPast(m); const showScore=s.a!==""||done||live;
   let center, action;
-  if(past){
-    const r=RESULTS[m.id]||["",""];
-    const a=(r[0]===""||r[0]==null)?"–":r[0], b=(r[1]===""||r[1]==null)?"–":r[1];
+  if(showScore){
+    const a=s.a===""?"–":s.a, b=s.b===""?"–":s.b;
     center=`<div class="t h">${sideName(m,"a")}</div><div class="sc">${a} <span>x</span> ${b}</div><div class="t">${sideName(m,"b")}</div>`;
-    action=(m.home&&m.away)
-      ? `<a class="replay" href="${ytLink(m.home,m.away)}" target="_blank" rel="noopener" title="Melhores momentos">⟳ Replay</a>`
-      : `<span class="actpad"></span>`;
+    action = live ? `<span class="livepill">🔴 ${t("live_match")}</span>`
+      : ((done && m.home && m.away) ? `<a class="replay" href="${ytLink(m.home,m.away)}" target="_blank" rel="noopener">⟳ ${t("replay")}</a>` : `<span class="actpad"></span>`);
   } else {
     center=`<div class="t h">${sideName(m,"a")}</div><div class="vs">×</div><div class="t">${sideName(m,"b")}</div>`;
     action=`<span class="actpad"></span>`;
   }
-  return `
-    <div class="time">${m.time}</div>
-    <div class="gp">${phaseTag}</div>
+  return `<div class="time">${m.time}</div><div class="gp">${phaseTag(m)}</div>
     <div class="conf">${center}</div>
-    <div class="loc">📍 ${m.venue}<br/>Jogo ${m.id}</div>
-    ${action}`;
+    <div class="loc">📍 ${m.venue}<br/>${t("game_word")} ${m.id}</div>${action}`;
+}
+function rowClass(m){return "row"+(isLive(m)?" live":(isPast(m)?" done":""));}
+
+function renderList(cont,list,firstNext){
+  cont.innerHTML=""; let curDay="";
+  list.forEach((m,idx)=>{
+    const dt=fmtDate(m.date);
+    if(dt.br!==curDay){curDay=dt.br;const h=document.createElement("div");h.className="daygroup";
+      h.innerHTML=`<p class="dayhdr">${longDate(m.date)}</p>`;cont.appendChild(h);}
+    const row=document.createElement("div");row.className=rowClass(m)+(firstNext&&idx===0?" next":"");
+    row.innerHTML=(firstNext&&idx===0?`<div class="nextbadge">${t("next_badge")}</div>`:"")+rowHTML(m);
+    cont.lastChild.appendChild(row);
+  });
 }
 function renderMatches(){
   const q=(document.getElementById("search").value||"").toLowerCase().trim();
-  const fg=document.getElementById("filterGroup").value;
-  const fp=document.getElementById("filterPhase").value;
-  let list=sortMatches(MATCHES.slice());
-  list=list.filter(m=>{
-    if(fp && m.phase!==fp) return false;
-    if(fg && m.group!==fg) return false;
-    if(q){
-      const names=[m.home,m.away].filter(Boolean).map(c=>T[c][0].toLowerCase()).join(" ");
+  const fg=document.getElementById("filterGroup").value, fp=document.getElementById("filterPhase").value;
+  let list=sortMatches(MATCHES.slice()).filter(m=>{
+    if(fp&&m.phase!==fp)return false; if(fg&&m.group!==fg)return false;
+    if(q){const names=[m.home,m.away].filter(Boolean).map(c=>tn(c).toLowerCase()).join(" ");
       const slots=((m.slotA||"")+" "+(m.slotB||"")).toLowerCase();
-      if(!names.includes(q)&&!slots.includes(q))return false;
-    }
+      if(!names.includes(q)&&!slots.includes(q))return false;}
     return true;
   });
-  document.getElementById("matchCount").textContent=`${list.length} jogo(s)`;
-  const cont=document.getElementById("matchList"); cont.innerHTML="";
-  let curDay="";
-  list.forEach(m=>{
-    const dt=fmtDate(m.date);
-    if(dt.br!==curDay){curDay=dt.br;
-      const h=document.createElement("div");h.className="daygroup";
-      h.innerHTML=`<p class="dayhdr">${longDate(m.date)}</p>`;
-      cont.appendChild(h);
-    }
-    const row=document.createElement("div");row.className="row"+(isPast(m)?" done":"");
-    row.innerHTML=rowHTML(m);
-    cont.lastChild.appendChild(row);
-  });
+  document.getElementById("matchCount").textContent=`${list.length} ${t("count_suffix")}`;
+  renderList(document.getElementById("matchList"),list,false);
 }
-
-/* ====================== RENDER: PRÓXIMOS JOGOS ====================== */
 function renderUpcoming(){
   const future=sortMatches(MATCHES.filter(m=>!isPast(m)));
-  const cont=document.getElementById("upcomingList"); cont.innerHTML="";
-  document.getElementById("upcomingCount").textContent=`${future.length} jogo(s) por vir`;
-  if(!future.length){cont.innerHTML=`<p style="color:var(--muted)">Todos os jogos já foram realizados. 🏆</p>`;return;}
-  let curDay="";
-  future.forEach((m,idx)=>{
-    const dt=fmtDate(m.date);
-    if(dt.br!==curDay){curDay=dt.br;
-      const h=document.createElement("div");h.className="daygroup";
-      h.innerHTML=`<p class="dayhdr">${longDate(m.date)}</p>`;
-      cont.appendChild(h);
-    }
-    const row=document.createElement("div");row.className="row"+(idx===0?" next":"");
-    row.innerHTML=(idx===0?`<div class="nextbadge">PRÓXIMO JOGO</div>`:"")+rowHTML(m);
-    cont.lastChild.appendChild(row);
-  });
+  document.getElementById("upcomingCount").textContent=`${future.length} ${t("upcoming_suffix")}`;
+  const cont=document.getElementById("upcomingList");
+  if(!future.length){cont.innerHTML=`<p style="color:var(--muted)">${t("all_played")}</p>`;return;}
+  renderList(cont,future,true);
 }
-function longDate(iso){const d=new Date(iso+"T12:00:00");const dias=["domingo","segunda","terça","quarta","quinta","sexta","sábado"];
-  return `${dias[d.getDay()]}, ${d.getDate()} de ${["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"][d.getMonth()]}`;}
 
 /* ====================== RENDER: BRACKET ====================== */
-function tie(m,isFinal){
-  const dt=fmtDate(m.date);
-  return `<div class="tie${isFinal?' final':''}">
-    <div class="gm"><span>Jogo ${m.id}</span><span>${dt.br}</span></div>
-    <div class="sl"><span>${m.a}</span></div>
-    <div class="sl"><span>${m.b}</span></div>
-    ${m.venue?`<div class="gm" style="margin-top:4px"><span>📍 ${m.venue}</span></div>`:""}
-  </div>`;
+function slotLabels(m){
+  if(m.a!==undefined)return [m.a,m.b];
+  if(m.w)return m.w.map(n=>`${t("winner_of")} ${n}`);
+  if(m.l)return m.l.map(n=>`${t("loser_of")} ${n}`);
+  return ["",""];
+}
+function tie(m,fin){const dt=fmtDate(m.date); const sl=slotLabels(m);
+  return `<div class="tie${fin?' final':''}">
+    <div class="gm"><span>${t("game_word")} ${m.id}</span><span>${dt.br}</span></div>
+    <div class="sl"><span>${sl[0]}</span></div><div class="sl"><span>${sl[1]}</span></div>
+    ${m.venue?`<div class="gm" style="margin-top:4px"><span>📍 ${m.venue}</span></div>`:""}</div>`;
 }
 function renderBracket(){
   const b=document.getElementById("bracket"); b.innerHTML="";
   const cols=[
-    {h:"16 avos",d:"28 jun – 3 jul",items:R32},
-    {h:"Oitavas",d:"4 – 7 jul",items:R16},
-    {h:"Quartas",d:"9 – 11 jul",items:QF},
-    {h:"Semifinais",d:"14 – 15 jul",items:SF},
-    {h:"Final",d:"19 jul",items:[FINAL],final:true}
+    {h:t("r_16"),d:"28 jun – 3 jul",items:R32},{h:t("r_oitavas"),d:"4 – 7 jul",items:R16},
+    {h:t("r_quartas"),d:"9 – 11 jul",items:QF},{h:t("r_semi"),d:"14 – 15 jul",items:SF},
+    {h:t("r_final"),d:"19 jul",items:[FINAL],final:true}
   ];
-  cols.forEach(col=>{
-    const div=document.createElement("div");div.className="round";
-    div.innerHTML=`<h4>${col.h}<span class="rdate">${col.d}</span></h4>`+
-      col.items.map(m=>tie(m,col.final)).join("");
-    if(col.final){div.innerHTML+=tie(TP,false).replace('class="tie"','class="tie"');}
-    b.appendChild(div);
-  });
+  cols.forEach(col=>{const div=document.createElement("div");div.className="round";
+    div.innerHTML=`<h4>${col.h}<span class="rdate">${col.d}</span></h4>`+col.items.map(m=>tie(m,col.final)).join("");
+    if(col.final)div.innerHTML+=tie(TP,false);
+    b.appendChild(div);});
 }
 
-/* ====================== RENDER: BRASIL ====================== */
-function renderBrasil(){
-  const games=MATCHES.filter(m=>m.phase==="grupos"&&m.group==="C"&&(m.home==="BRA"||m.away==="BRA"));
-  const cont=document.getElementById("brasilPath");
-  cont.innerHTML=`<div class="grid" style="grid-template-columns:1fr"><div class="gcard">
-    <h3>📅 Fase de grupos — Grupo C</h3>
+/* ====================== RENDER: CAMINHOS (Brasil / Uruguai) ====================== */
+function renderPath(code,group,containerId){
+  const games=MATCHES.filter(m=>m.phase==="grupos"&&m.group===group&&(m.home===code||m.away===code));
+  document.getElementById(containerId).innerHTML=`<div class="grid" style="grid-template-columns:1fr"><div class="gcard">
+    <h3>📅 ${t("group_phase")} — ${t("group")} ${group}</h3>
     <div class="matches">${games.map(matchRowMini).join("")}</div>
-  </div></div>
-  <p style="color:var(--muted);font-size:13px;margin-top:14px;line-height:1.6">
-  Se avançar, o Brasil disputa os <b>16 avos de final</b> entre 28/06 e 03/07, seguindo para oitavas (4–7/07),
-  quartas (9–11/07), semifinais (14–15/07) e a <b>grande final em 19/07</b>, no MetLife Stadium (Nova Jersey).
-  O caminho exato no chaveamento depende da posição final no grupo — veja a aba <b>Chaveamento</b>.</p>`;
+  </div></div><p class="pathnote">${t("path_note").replace("{TEAM}","<b>"+tn(code)+"</b>")}</p>`;
+}
+function renderPaths(){renderPath("BRA","C","brasilPath");renderPath("URU","H","uruguaiPath");}
+
+/* ====================== I18N / STATUS / COUNTDOWN ====================== */
+function applyI18n(){
+  document.documentElement.lang = LANG==="es"?"es":"pt-BR";
+  document.querySelectorAll("[data-i18n]").forEach(el=>el.textContent=t(el.dataset.i18n));
+  document.querySelectorAll("[data-i18n-html]").forEach(el=>el.innerHTML=t(el.dataset.i18nHtml));
+  document.querySelectorAll("[data-i18n-ph]").forEach(el=>el.placeholder=t(el.dataset.i18nPh));
+  document.getElementById("langBtn").textContent = LANG==="pt"?"🌐 Español":"🌐 Português";
+}
+function updateLiveStatus(){
+  const el=document.getElementById("liveStatus");
+  if(LIVE&&LIVE.atualizadoEm){
+    const d=new Date(LIVE.atualizadoEm);
+    const hh=String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0");
+    el.innerHTML=`<span class="pill" style="color:#7fe0b0;border-color:#2f5b4a">🟢 ${t("live_on")} ${hh}</span>`;
+  } else {
+    el.innerHTML=`<span class="pill">${t("live_off")}</span>`;
+  }
+}
+function tickCountdown(){
+  const target=new Date("2026-06-11T16:00:00-03:00"), now=new Date(); let diff=Math.max(0,target-now);
+  const d=Math.floor(diff/864e5);diff-=d*864e5;const h=Math.floor(diff/36e5);diff-=h*36e5;const mi=Math.floor(diff/6e4);
+  document.getElementById("countdown").innerHTML=(target>now)
+    ?`<div class="cd"><b>${d}</b><small>${t("cd_days")}</small></div><div class="cd"><b>${h}</b><small>${t("cd_hours")}</small></div><div class="cd"><b>${mi}</b><small>${t("cd_min")}</small></div>`
+    :`<div class="cd" style="min-width:auto"><b style="font-size:16px">${t("live_now")}</b><small>${t("cd_sub")}</small></div>`;
 }
 
-/* ====================== EVENTOS / INIT ====================== */
+/* ====================== ORQUESTRAÇÃO ====================== */
+function renderDynamic(){renderGroups();renderMatches();renderUpcoming();renderBracket();renderPaths();}
+function renderAll(){applyI18n();renderDynamic();updateLiveStatus();tickCountdown();}
+
+/* ====================== EVENTOS ====================== */
 document.querySelectorAll("nav.tabs button").forEach(btn=>{
   btn.addEventListener("click",()=>{
     document.querySelectorAll("nav.tabs button").forEach(b=>b.classList.remove("active"));
@@ -587,40 +609,35 @@ document.querySelectorAll("nav.tabs button").forEach(btn=>{
     window.scrollTo({top:0,behavior:"smooth"});
   });
 });
+document.getElementById("langBtn").addEventListener("click",()=>{
+  LANG = LANG==="pt"?"es":"pt"; localStorage.setItem("copa2026_lang",LANG); renderAll();
+});
 document.body.addEventListener("input",e=>{
-  if(e.target.matches('input[data-mid]')){
+  if(e.target.matches("input[data-mid]")){
     const id=e.target.dataset.mid,i=+e.target.dataset.i;
     if(!RESULTS[id])RESULTS[id]=["",""];
-    RESULTS[id][i]=e.target.value;
-    saveResults();
-    renderGroups();    // atualiza classificação ao vivo
-    renderMatches();   // atualiza placares em "Todos os Jogos"
-    renderUpcoming();  // atualiza próximos jogos
+    RESULTS[id][i]=e.target.value; saveResults(); renderDynamic();
   }
 });
 document.getElementById("resetBtn").addEventListener("click",()=>{
-  if(confirm("Limpar todos os placares digitados?")){RESULTS={};saveResults();renderGroups();renderMatches();renderUpcoming();}
+  if(confirm(LANG==="es"?"¿Borrar todos los marcadores?":"Limpar todos os placares digitados?")){RESULTS={};saveResults();renderDynamic();}
 });
 ["search","filterGroup","filterPhase"].forEach(id=>document.getElementById(id).addEventListener("input",renderMatches));
-
-// popular filtro de grupos
 const fgSel=document.getElementById("filterGroup");
 Object.keys(GROUPS).forEach(g=>{const o=document.createElement("option");o.value=g;o.textContent="Grupo "+g;fgSel.appendChild(o);});
 
-// contagem regressiva
-function tickCountdown(){
-  const target=new Date("2026-06-11T16:00:00-03:00");
-  const now=new Date(); let diff=Math.max(0,target-now);
-  const d=Math.floor(diff/864e5);diff-=d*864e5;
-  const h=Math.floor(diff/36e5);diff-=h*36e5;
-  const mi=Math.floor(diff/6e4);
-  document.getElementById("countdown").innerHTML=
-    (target>now)?`<div class="cd"><b>${d}</b><small>dias</small></div><div class="cd"><b>${h}</b><small>horas</small></div><div class="cd"><b>${mi}</b><small>min</small></div>`
-    :`<div class="cd" style="min-width:auto"><b style="font-size:16px">🟢 Em andamento</b><small>Copa 2026</small></div>`;
+/* ====================== ATUALIZAÇÃO AUTOMÁTICA ====================== */
+function fetchResultados(){
+  fetch("./resultados.json?t="+Date.now()).then(r=>r.ok?r.json():null).then(j=>{
+    if(j&&j.jogos){LIVE=j; renderDynamic(); updateLiveStatus();}
+  }).catch(()=>{});
 }
 
-renderUpcoming(); renderGroups(); renderMatches(); renderBracket(); renderBrasil(); tickCountdown();
+/* ====================== INÍCIO ====================== */
+renderAll();
+fetchResultados();
 setInterval(tickCountdown,60000);
+setInterval(fetchResultados,300000); // verifica novos resultados a cada 5 min
 </script>
 </body>
 </html>
