@@ -7,10 +7,13 @@
 <meta name="description" content="Guia completo da Copa do Mundo 2026 (EUA, Canadá e México): todos os jogos com horário de Brasília, classificação ao vivo (editável), chaveamento do mata-mata (32 avos, oitavas, quartas, semis e final) e links para os melhores momentos." />
 <style>
   :root{
-    --bg:#0a1f14; --bg2:#0d2a1b; --card:#11321f; --card2:#0e2a1a;
-    --line:#1d4a30; --txt:#eaf5ee; --muted:#8fbfa3; --gold:#f4c430; --gold2:#d9a514;
-    --green:#16a34a; --green-soft:rgba(22,163,74,.18); --yellow-soft:rgba(244,196,48,.16);
-    --blue:#1e90ff; --radius:14px; --shadow:0 6px 22px rgba(0,0,0,.35);
+    /* Paleta: fundo grafite #1a1a1a, texto creme #fffceb, destaque azul petróleo */
+    --bg:#1a1a1a; --bg2:#141414; --card:#242424; --card2:#1e1e1e;
+    --line:#383838; --txt:#fffceb; --muted:#a39f90;
+    --gold:#46aabb; --gold2:#d8a93a;            /* --gold = azul petróleo (acento principal); --gold2 = âmbar (3º/indicativo) */
+    --petrol-d:#15616d;                          /* azul petróleo escuro para preenchimentos */
+    --green:#2bbd8a; --green-soft:rgba(70,170,187,.16); --yellow-soft:rgba(216,169,58,.15);
+    --blue:#46aabb; --radius:14px; --shadow:0 6px 22px rgba(0,0,0,.45);
   }
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
@@ -18,8 +21,8 @@
     margin:0; font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;
     color:var(--txt);
     background:
-      radial-gradient(1200px 500px at 80% -10%, rgba(244,196,48,.10), transparent 60%),
-      radial-gradient(900px 500px at -10% 10%, rgba(30,144,255,.08), transparent 55%),
+      radial-gradient(1200px 500px at 80% -10%, rgba(70,170,187,.10), transparent 60%),
+      radial-gradient(900px 500px at -10% 10%, rgba(70,170,187,.05), transparent 55%),
       linear-gradient(180deg,var(--bg),var(--bg2));
     min-height:100vh;
   }
@@ -40,11 +43,11 @@
   .cd b{display:block;font-size:24px;color:var(--gold);line-height:1}
   .cd small{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.5px}
 
-  .note{max-width:1180px;margin:16px auto 0;background:rgba(30,144,255,.08);border:1px solid #1c4e6b;color:#cfe8ff;
+  .note{max-width:1180px;margin:16px auto 0;background:rgba(70,170,187,.08);border:1px solid #2f5b63;color:#d6ecf0;
     border-radius:12px;padding:10px 14px;font-size:13px;line-height:1.5}
-  .note b{color:#fff}
+  .note b{color:#fffceb}
 
-  nav.tabs{position:sticky;top:0;z-index:30;background:rgba(8,26,17,.92);backdrop-filter:blur(8px);
+  nav.tabs{position:sticky;top:0;z-index:30;background:rgba(20,20,20,.92);backdrop-filter:blur(8px);
     border-bottom:1px solid var(--line);margin-top:16px}
   nav.tabs .wrap{display:flex;gap:6px;overflow-x:auto;padding:8px 16px}
   nav.tabs button{
@@ -85,7 +88,7 @@
 
   .legend{display:flex;gap:14px;font-size:11px;color:var(--muted);padding:8px 16px;border-bottom:1px solid var(--line)}
   .legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:middle}
-  .legend i.g{background:var(--green)} .legend i.y{background:var(--gold)}
+  .legend i.g{background:var(--gold)} .legend i.y{background:var(--gold2)}
 
   .matches{padding:6px 10px 12px}
   .match{display:flex;align-items:center;gap:8px;padding:9px 6px;border-bottom:1px dashed rgba(255,255,255,.06);font-size:13px}
@@ -97,7 +100,7 @@
   .match .side.home{justify-content:flex-end;text-align:right}
   .match .side .nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .match .score{display:flex;align-items:center;gap:4px}
-  .match .score input{width:30px;text-align:center;background:#08160e;border:1px solid var(--line);color:var(--txt);border-radius:6px;padding:4px 2px;font-size:13px}
+  .match .score input{width:30px;text-align:center;background:#121212;border:1px solid var(--line);color:var(--txt);border-radius:6px;padding:4px 2px;font-size:13px}
   .match .x{color:var(--muted);font-size:11px}
   .match .yt{color:#ff5a5a;text-decoration:none;font-size:15px;flex-shrink:0;opacity:.85}
   .match .yt:hover{opacity:1}
@@ -135,9 +138,9 @@
   .tie .sl{display:flex;justify-content:space-between;align-items:center;padding:3px 0}
   .tie .sl + .sl{border-top:1px solid rgba(255,255,255,.06)}
   .tie .sl .s{color:var(--gold);font-weight:700}
-  .tie.final{border-color:var(--gold);background:linear-gradient(180deg,#1b3a25,#13301f)}
+  .tie.final{border-color:var(--gold);background:linear-gradient(180deg,#103840,#0e2a30)}
   .tie.final .gm{color:var(--gold)}
-  .champ{margin-top:14px;text-align:center;background:linear-gradient(180deg,#2a230a,#1c1707);
+  .champ{margin-top:14px;text-align:center;background:linear-gradient(180deg,#103840,#0c2429);
     border:1px solid var(--gold);border-radius:12px;padding:14px}
   .champ small{color:var(--muted);text-transform:uppercase;letter-spacing:1px;font-size:11px}
   .champ b{display:block;font-size:20px;color:var(--gold);margin-top:4px}
